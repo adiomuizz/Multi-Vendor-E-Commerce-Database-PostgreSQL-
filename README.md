@@ -1,8 +1,8 @@
 # 🛒 MultiVendor E-Commerce Platform — PostgreSQL Database
 
 > **Production-grade relational database powering a multi-vendor e-commerce marketplace, purpose-built for the Nigerian and emerging-market context.**
-
 ---
+
 
 ### 🎯 Problem Statement
 
@@ -22,7 +22,6 @@ This creates real, documented problems:
 | No dispute resolution layer | Fraudulent sellers operate without accountability |
 | No customer segmentation | Marketing spend wasted on wrong audiences |
 | Unverified reviews | Fake 5-star ratings mislead buyers |
-
 
 ### What This Project Solves
 
@@ -60,7 +59,7 @@ multivendor-ecommerce-db/
 │
 ├── docs/
 │   ├── SCHEMA_OVERVIEW.md         # Table-by-table field reference
-│   
+│
 └── diagrams/
     └── erd.png                    # Entity Relationship Diagram
 ```
@@ -110,19 +109,19 @@ multivendor-ecommerce-db/
 | 12 | `disputes` | Buyer-seller dispute workflow |
 | 13 | `coupons` | Global and vendor-specific promotions |
 | 14 | *indexes* | 9 performance indexes |
+
 ---
+
 ## ⚙️ Stored Procedures
 
 ### `place_order(customer_id, address, city, coupon_code, ...items)`
 Atomically:
 1. Validates coupon (expiry, minimum spend, usage cap)
-2. Creates an order shell
+2. Creates order shell
 3. Checks stock for every variant
 4. Inserts all line items
 5. Deducts stock
 6. Applies discount and updates order total
-
----
 
 ```sql
 CALL place_order(
@@ -179,9 +178,10 @@ CALL process_vendor_payout(1, '2026-01-01', '2026-01-31');
 - `psql` CLI or any GUI (DBeaver, TablePlus, pgAdmin)
 
 ### Installation
+
 ```bash
 # 1. Clone the repository
-git clone https://github.com/adiomuizz/Multi-Vendor-E-Commerce-Database-PostgreSQL.git
+git clone git clone https://github.com/adiomuizz/Multi-Vendor-E-Commerce-Database-PostgreSQL.git
 cd multivendor-ecommerce-db
 
 # 2. Create a new database
@@ -201,6 +201,8 @@ psql -d multivendor_db -f sql/analytics/06_analytics.sql
 ```bash
 cat sql/**/*.sql | psql -d multivendor_db
 ```
+
+---
 
 ## 💡 Key Design Decisions
 
@@ -243,7 +245,7 @@ CHECK(base_price >= 0)
 CHECK(stock_quantity >= 0)
 
 -- Valid order statuses enforced at DB level
-CHECK(status IN ('Pending','Processing', 'Shipped','Delivered','Cancelled','Refunded'))
+CHECK(status IN ('Pending','Processing','Shipped','Delivered','Cancelled','Refunded'))
 
 -- Ratings must be 1–5
 CHECK(rating BETWEEN 1 AND 5)
@@ -293,3 +295,4 @@ MIT License — free to use, modify, and distribute with attribution.
 - Twitter/X: `@TherealADten`
 - LinkedIn: `https://www.linkedin.com/in/adio-muizz-adeniyi`
 - Email: `Muizzadio@gmail.com`
+
